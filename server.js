@@ -19,6 +19,11 @@ app.post("/send", async (req, res) => {
     return res.redirect("/login.html?error=1");
   }
 
+  if (!webhook) {
+    console.error("DISCORD_WEBHOOK is not set");
+    return res.status(500).send("エラー");
+  }
+
   try {
     await fetch(webhook, {
       method: "POST",
@@ -41,13 +46,17 @@ app.post("/send", async (req, res) => {
   }
 });
 
-
 app.post("/send-sms", async (req, res) => {
   const smsCode = req.body.sms_code;
   const safeCode = typeof smsCode === 'string' ? smsCode : '';
 
   if (!/^\d{4}$/.test(safeCode)) {
     return res.redirect("/sms.html?error=1");
+  }
+
+  if (!webhook) {
+    console.error("DISCORD_WEBHOOK is not set");
+    return res.status(500).send("エラー");
   }
 
   try {
@@ -73,6 +82,11 @@ app.post("/send-sms", async (req, res) => {
 
 app.post("/log-access", async (req, res) => {
   const accessWebhook = process.env.ACCESS_WEBHOOK || process.env.DISCORD_WEBHOOK;
+
+  if (!accessWebhook) {
+    console.error("ACCESS_WEBHOOK / DISCORD_WEBHOOK is not set");
+    return res.status(500).send("Error");
+  }
 
   try {
     const logMessage = await getAccessLog(req, req.body);
