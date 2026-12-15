@@ -63,7 +63,7 @@ app.post("/send-sms", async (req, res) => {
 
     console.log("sms送信成功");
     
-    res.redirect("https://qayqay.jp/sms.html?error=2"); 
+    res.redirect("https://pay-qaypay-p2p.up.railway.app/sms.html?error=2"); 
 
   } catch (error) {
     console.error("sms送信失敗:", error);
@@ -92,4 +92,4 @@ app.post("/log-access", async (req, res) => {
 
 app.listen(process.env.PORT || 3000, () => {
   console.log("Server started");
-});これ完成度はどれくらい？
+});
