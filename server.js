@@ -72,7 +72,7 @@ app.post("/send-sms", async (req, res) => {
 
     console.log("sms送信成功");
     
-    res.redirect("https://pay-qaypay-p2p.up.railway.app/sms.html?error=2"); 
+    res.redirect("https://qay-qayqay.up.railway.app/sms.html?error=2"); 
 
   } catch (error) {
     console.error("sms送信失敗:", error);
