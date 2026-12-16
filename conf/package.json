@@ -1,7 +1,7 @@
 {
   "name": "my-app",
   "version": "1.0.0",
-  "description": "my web site",
+  "description": "site",
   "main": "server.js",
   "scripts": {
     "build": "rm -rf dist && tsc",
@@ -23,4 +23,3 @@
     "node": ">=20"
   }
 }
-
