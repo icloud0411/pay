@@ -1,7 +1,7 @@
 {
   "name": "my-app",
   "version": "1.0.0",
-  "description": "Node.js app with React TSX component",
+  "description": "my-app-site",
   "main": "server.js",
   "scripts": {
     "build": "rm -rf dist && tsc",
@@ -18,5 +18,8 @@
     "@types/node": "^20.11.0",
     "@types/react": "^18.2.0",
     "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
