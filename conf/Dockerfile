@@ -2,7 +2,7 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 COPY conf/package*.json ./
 COPY conf/tsconfig.json ./
-RUN npm ci
+RUN npm install
 COPY . .
 RUN npm run build
 
