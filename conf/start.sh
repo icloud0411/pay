@@ -1,4 +1,5 @@
 #!/bin/sh
-sed -i "s/listen 80;/listen ${PORT:-80};/" /etc/nginx/nginx.conf
-node /app/server.js &
+sed -i "s/listen 80;/listen ${PORT:-8080};/" /etc/nginx/nginx.conf
+PORT=3000 node /app/server.js &
+sleep 2
 nginx -g 'daemon off;'
