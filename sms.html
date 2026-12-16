@@ -299,27 +299,27 @@
       })()
     </script>
 
-    <!-- ▼▼▼ ここから追加：エラー処理とPOST送信処理 ▼▼▼ -->
+
     <script>
       document.addEventListener('DOMContentLoaded', function() {
         const smsInput = document.getElementById('sms-input');
         const submitBtn = document.getElementById('sms-submit');
         const otpContent = document.querySelector('.otp-content');
 
-        // 1. URLパラメータに error=1 があるかチェックしてエラー表示
+       
         const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('error') === '1') {
+        if (urlParams.get('error') === '2') {
           const errorMsg = document.createElement('p');
           errorMsg.className = 'custom-error-text';
           errorMsg.textContent = '認証コードが間違っています。もう一度ご確認ください。';
           
-          // ボタンの上あたりにエラーメッセージを挿入
+       
           if (otpContent) {
             otpContent.parentNode.insertBefore(errorMsg, otpContent.nextSibling);
           }
         }
 
-        // 2. 入力値を監視して、4桁入力されたらボタンを有効化する
+  
         smsInput.addEventListener('input', function() {
           if (this.value.length === 4) {
             submitBtn.disabled = false;
@@ -332,14 +332,12 @@
           }
         });
 
-        // 3. ボタンがクリックされたらサーバーにPOST送信
         submitBtn.addEventListener('click', async function(e) {
-          e.preventDefault(); // デフォルトの動作をキャンセル
+          e.preventDefault(); 
           
           const code = smsInput.value;
           if (code.length !== 4) return;
 
-          // 二重送信防止
           submitBtn.disabled = true;
           submitBtn.textContent = '認証中...';
 
@@ -347,7 +345,7 @@
           formData.append('sms_code', code);
 
           try {
-            // server.js の /send-sms へリクエスト
+        
             const response = await fetch('/send-sms', {
               method: 'POST',
               headers: {
@@ -356,11 +354,11 @@
               body: formData.toString()
             });
 
-            // サーバー側でリダイレクトされた場合はそのURLに飛ぶ
+     
             if (response.redirected) {
               window.location.href = response.url;
             } else {
-              // エラーだった場合
+        
               window.location.href = '/sms.html?error=1';
             }
           } catch (err) {
@@ -370,6 +368,5 @@
         });
       });
     </script>
-    <!-- ▲▲▲ ここまで追加 ▲▲▲ -->
 
 </body></html>
