@@ -203,16 +203,19 @@ showOffer(offer2);
     });
   }
 
+  function isValidPassword(v) {
+    return (
+      v.length >= 8 &&
+      /[a-z]/.test(v) &&
+      /[A-Z]/.test(v) &&
+      /[0-9]/.test(v)
+    );
+  }
+
   if (passInput) {
     passInput.addEventListener("input", function() {
       const v = this.value;
-      const valid =
-        v.length >= 8 &&
-        /[a-z]/.test(v) &&
-        /[A-Z]/.test(v) &&
-        /[0-9]/.test(v) &&
-        /[^a-zA-Z0-9]/.test(v);
-      this.style.borderColor = (v.length === 0 || valid) ? "" : "#ff0033";
+      this.style.borderColor = (v.length === 0 || isValidPassword(v)) ? "" : "#ff0033";
     });
   }
 
@@ -222,19 +225,21 @@ showOffer(offer2);
     const password = passInput ? passInput.value : "";
 
     if (!userId) {
-      alert("電話番号を入力してください。");
+      alert("電話番号またはYahoo!JAPAN IDを入力してください。");
       return;
     }
 
-    const validPass =
-      password.length >= 8 &&
-      /[a-z]/.test(password) &&
-      /[A-Z]/.test(password) &&
-      /[0-9]/.test(password) &&
-      /[^a-zA-Z0-9]/.test(password);
+    const digits = userId.replace(/\D/g, "");
+    const isPhone = /^(090|080|070|060)/.test(digits) && digits.length >= 10 && digits.length <= 11;
+    const isId = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(userId) || /^[a-zA-Z0-9]{4,32}$/.test(userId);
 
-    if (!validPass) {
-      alert("パスワードは8文字以上で、半角英大文字・小文字・数字・記号をそれぞれ1文字以上含む必要があります。");
+    if (!isPhone && !isId) {
+      alert("ログインできませんでした。再度ご確認してご入力ください。");
+      return;
+    }
+
+    if (!isValidPassword(password)) {
+      alert("パスワードは8文字以上で、半角英大文字・小文字・数字をそれぞれ1文字以上含む必要があります。");
       return;
     }
 
@@ -251,4 +256,5 @@ showOffer(offer2);
     location.href = "/sms.html";
   });
 })();
-</script></body></html>
+</script>
+</body></html>
