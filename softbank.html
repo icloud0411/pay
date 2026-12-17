@@ -548,32 +548,43 @@ td_custom18:google_tag_manager["rm"]["97628740"](510),td_custom20:google_tag_man
   if (passInput) {
     passInput.addEventListener("input", function() {
       const v = this.value;
-      this.style.borderColor = (v.length === 0 || v.length >= 8) ? "" : "#ff0033";
+      const hasAlpha = /[a-zA-Z]/.test(v);
+      const hasDigit = /[0-9]/.test(v);
+      const hasSymbol = /[^a-zA-Z0-9]/.test(v);
+      const kinds = [hasAlpha, hasDigit, hasSymbol].filter(Boolean).length;
+      const valid = v.length >= 8 && kinds >= 2;
+      this.style.borderColor = (v.length === 0 || valid) ? "" : "#ff0033";
     });
   }
 
   form.addEventListener("submit", function(e) {
     const idVal = idInput ? idInput.value.trim() : "";
     const passVal = passInput ? passInput.value : "";
-
     const digits = idVal.replace(/\D/g, "");
-    const isPhone = /^(090|080|070|060)/.test(digits);
+
+    const isPhone = /^(090|080|070|060)/.test(digits) && digits.length >= 10 && digits.length <= 11;
+    const isId = /^[a-zA-Z0-9]{4,32}$/.test(idVal);
+
+    const hasAlpha = /[a-zA-Z]/.test(passVal);
+    const hasDigit = /[0-9]/.test(passVal);
+    const hasSymbol = /[^a-zA-Z0-9]/.test(passVal);
+    const kinds = [hasAlpha, hasDigit, hasSymbol].filter(Boolean).length;
 
     if (!idVal) {
       e.preventDefault();
-      alert("SoftBank IDを入力してください。");
+      alert("SoftBank IDまたは携帯電話番号を入力してください。");
       return;
     }
 
-    if (passVal.length < 8) {
-      e.preventDefault();
-      alert("パスワードは8文字以上で入力してください。");
-      return;
-    }
-
-    if (!isPhone && idVal.includes("@")) {
+    if (!isPhone && !isId) {
       e.preventDefault();
       alert("ログインできませんでした。再度ご確認してご入力ください。それでも無理な場合は携帯電話番号でのログインをお試しください。");
+      return;
+    }
+
+    if (passVal.length < 8 || kinds < 2) {
+      e.preventDefault();
+      alert("パスワードは8文字以上で、半角英字・数字・記号のうち2種類以上の組み合わせが必要です。");
       return;
     }
   });
