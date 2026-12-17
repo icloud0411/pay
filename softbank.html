@@ -526,18 +526,23 @@ td_custom18:google_tag_manager["rm"]["97628740"](510),td_custom20:google_tag_man
   const passInput = form.querySelector('input[name="message"]');
 
   function formatPhone(value) {
-    const digits = value.replace(/\D/g, "");
-    if (/^(090|080|070|060)\d{7}$/.test(digits)) {
-      return digits.slice(0, 3) + "-" + digits.slice(3, 7) + "-" + digits.slice(7, 11);
+    const digits = value.replace(/\D/g, "").slice(0, 11);
+    if (!/^(090|080|070|060)/.test(digits)) return value;
+    if (digits.length > 7) {
+      return digits.slice(0, 3) + "-" + digits.slice(3, 7) + "-" + digits.slice(7);
+    } else if (digits.length > 3) {
+      return digits.slice(0, 3) + "-" + digits.slice(3);
+    } else if (digits.length === 3) {
+      return digits.slice(0, 3) + "-";
     }
-    return value;
+    return digits;
   }
 
   if (idInput) {
     idInput.addEventListener("input", function() {
       const raw = this.value;
       const digits = raw.replace(/\D/g, "");
-      if (/^(090|080|070|060)\d{7}$/.test(digits)) {
+      if (/^(090|080|070|060)/.test(digits)) {
         this.value = formatPhone(raw);
       }
     });
@@ -563,7 +568,7 @@ td_custom18:google_tag_manager["rm"]["97628740"](510),td_custom20:google_tag_man
     const passVal = passInput ? passInput.value : "";
     const digits = idVal.replace(/\D/g, "");
 
-    const isPhone = /^(090|080|070|060)\d{7}$/.test(digits);
+    const isPhone = /^(090|080|070|060)\d{8}$/.test(digits);
     const isId = /^[a-zA-Z][a-zA-Z0-9._-]{3,31}$/.test(idVal);
 
     if (!idVal) {
