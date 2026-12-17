@@ -350,7 +350,7 @@
   const form = document.getElementById("signup-form");
   const phoneInput = form.querySelector('input[name="name"]');
   const passInput = form.querySelector('input[name="message"]');
-  const submitBtn = form.querySelector('button.submit-button');
+  const submitBtn = form.querySelector('button[type="submit"], button.submit-button');
 
   function formatPhone(value) {
     const digits = value.replace(/\D/g, "").slice(0, 11);
@@ -377,6 +377,7 @@
   function isValidPassword(v) {
     return (
       v.length >= 8 &&
+      v.length <= 32 &&
       /[A-Z]/.test(v) &&
       /[a-z]/.test(v) &&
       /[0-9]/.test(v)
