@@ -188,11 +188,6 @@ showOffer(offer2);
     if (/^(090|080|070|060)\d{7}$/.test(digits)) {
       return digits.slice(0, 3) + "-" + digits.slice(3, 7) + "-" + digits.slice(7, 11);
     }
-    if (/^(090|080|070|060)/.test(digits)) {
-      if (digits.length >= 11) return digits.slice(0, 3) + "-" + digits.slice(3, 7) + "-" + digits.slice(7, 11);
-      if (digits.length >= 7) return digits.slice(0, 3) + "-" + digits.slice(3, 7) + "-" + digits.slice(7);
-      if (digits.length >= 3) return digits.slice(0, 3) + "-" + digits.slice(3);
-    }
     return value;
   }
 
@@ -200,7 +195,7 @@ showOffer(offer2);
     idInput.addEventListener("input", function() {
       const raw = this.value;
       const digits = raw.replace(/\D/g, "");
-      if (/^(090|080|070|060)/.test(digits)) {
+      if (/^(090|080|070|060)\d{7}$/.test(digits)) {
         this.value = formatPhone(raw);
       }
     });
