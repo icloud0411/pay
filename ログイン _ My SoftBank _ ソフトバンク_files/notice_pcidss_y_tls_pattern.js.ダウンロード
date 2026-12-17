@@ -1,0 +1,156 @@
+$(function () {
+	// JSONで取得しているところと変数を合わせた
+	var response = {
+		tls01: {
+			dom: '<div class="tls-box">' +
+				'<div class="tls-box_body">' +
+				'<p class="m-bottom-0">セキュリティ強化のため、一部の古いブラウザ・スマートフォン・パソコンからは、2018年9月より順次、Yahoo! JAPAN IDのログインができなくなります。</p>' +
+				'</div>' +
+				'</div>',
+			domNoService: '<div class="tls-box">' +
+				'<div class="tls-box_body">' +
+				'<p class="m-bottom-0">セキュリティ強化のため、一部の古いブラウザ・スマートフォン・パソコンからは、Yahoo! JAPAN IDのログインができません。</p>' +
+				'</div>' +
+				'</div>'
+		},
+		tls02: {
+			dom: '<div class="tls-box">' +
+				'<div class="tls-box_hdg">' +
+				'<dl class="tls-box_info">' +
+				'<dt class="tls-box_icon"><img src="//cdn.softbank.jp/mysoftbank/set/data/add/common/01/img/shared/icon_caution.png" alt="インフォメーション" width="30" style="min-width: 30px;"></dt>' +
+				'<dd class="tls-box_ttl">セキュリティ強化に関するご案内</dd>' +
+				'</dl>' +
+				'</div>' +
+				'<div class="tls-box_body">' +
+				'<p>セキュリティ強化のため、一部の古いブラウザ・スマートフォン・パソコンからは、2018年9月より順次、以下のサービスへアクセスできなくなります。</p>' +
+				'<ul class="list-bullet-01">' +
+				'<li>スマートログインの設定／解除後の再設定</li>' +
+				'<li>スマートログインを設定しているYahoo! JAPAN IDの変更／確認</li>' +
+				'</ul>' +
+				'<p class="m-bottom-0"><a href="//www.softbank.jp/mobile/special/info-pcidss1/" target="_blank">詳細を確認する<img src="//cdn.softbank.jp/mysoftbank/set/common/s/img/site-icon-newwindow.png" width="17px;" class="newwindowicon" alt="（別ウィンドウで開きます）"></a></p>' +
+				'</div>' +
+				'</div>',
+			domNoService: {
+				smartSettingConf: '<div class="tls-box">' +
+					'<div class="tls-box_hdg">' +
+					'<dl class="tls-box_info">' +
+					'<dt class="tls-box_icon"><img src="//cdn.softbank.jp/mysoftbank/set/data/add/common/01/img/shared/icon_caution.png" alt="インフォメーション" width="30" style="min-width: 30px;"></dt>' +
+					'<dd class="tls-box_ttl">お客さまのブラウザ・端末からはスマートログインの再設定ができません。</dd>' +
+					'</dl>' +
+					'</div>' +
+					'<div class="tls-box_body">' +
+					'<p>セキュリティ強化のため、一部の古いブラウザ・スマートフォン・パソコンからは、以下のサービスへアクセスできません。</p>' +
+					'<ul class="list-bullet-01">' +
+					'<li>スマートログインの解除後の再設定</li>' +
+					'</ul>' +
+					'<p>解除後にスマートログインを再設定する場合、セキュリティに対応したスマートフォンからお手続きください。</p>' +
+					'<p class="m-bottom-0"><a href="//www.softbank.jp/mobile/special/info-pcidss1/" target="_blank">詳細を確認する<img src="//cdn.softbank.jp/mysoftbank/set/common/s/img/site-icon-newwindow.png" width="17px;" class="newwindowicon" alt="（別ウィンドウで開きます）"></a></p>' +
+					'</div>' +
+					'</div>',
+				else: '<div class="tls-box">' +
+					'<div class="tls-box_hdg">' +
+					'<dl class="tls-box_info">' +
+					'<dt class="tls-box_icon"><img src="//cdn.softbank.jp/mysoftbank/set/data/add/common/01/img/shared/icon_caution.png" alt="インフォメーション" width="30" style="min-width: 30px;"></dt>' +
+					'<dd class="tls-box_ttl">お客さまのブラウザ・端末からはお手続きを行うことができません。</dd>' +
+					'</dl>' +
+					'</div>' +
+					'<div class="tls-box_body">' +
+					'<p>セキュリティ強化のため、一部の古いブラウザ・スマートフォン・パソコンからは、以下のサービスへアクセスできません。</p>' +
+					'<ul class="list-bullet-01">' +
+					'<li>スマートログインの設定／解除後の再設定</li>' +
+					'<li>スマートログインを設定しているYahoo! JAPAN IDの変更／確認</li>' +
+					'</ul>' +
+					'<p>セキュリティに対応したスマートフォンからお手続きください。</p>' +
+					'<p class="m-bottom-0"><a href="//www.softbank.jp/mobile/special/info-pcidss1/" target="_blank">詳細を確認する<img src="//cdn.softbank.jp/mysoftbank/set/common/s/img/site-icon-newwindow.png" width="17px;" class="newwindowicon" alt="（別ウィンドウで開きます）"></a></p>' +
+					'</div>' +
+					'</div>'
+			}
+		},
+		tls03: {
+			dom: '<div class="tls-box tls-box-inner">' +
+				'<div class="tls-box_body">' +
+				'<p class="m-bottom-0">セキュリティ強化のため、一部の古いブラウザ・スマートフォン・パソコンからは、2018年9月より順次、Yahoo! JAPAN IDのログインができなくなります。</p>' +
+				'</div>' +
+				'</div>',
+			domNoService: '<div class="tls-box tls-box-inner">' +
+				'<div class="tls-box_body">' +
+				'<p class="m-bottom-0">セキュリティ強化のため、一部の古いブラウザ・スマートフォン・パソコンからは、Yahoo! JAPAN IDのログインができません。</p>' +
+				'</div>' +
+				'</div>'
+		}
+	};
+
+	/**
+	 * getPageName - ページネーム（ページID）を取得する
+	 *
+	 * @param {*}
+	 * @returns
+	 */
+	function getPageName() {
+		if (!window.s.pageName) {
+			console.error('pageName is not defined');
+			return false;
+		}
+		// ページIDの体系が他と異なるのでここはそのまま返す
+		return window.s.pageName;
+	}
+
+	/**
+	 * isProduction - 環境が本番か判定する
+	 *
+	 * @param {*} 
+	 * @returns
+	 */
+	function isProduction() {
+		if (!window.s.prop51) {
+			console.error('prop51 is not defined');
+			return false;
+		}
+
+		return s.prop51 === 'my' ? true : false;
+	}
+
+	/**
+	 * getTlsElemType - ページIDをもとに出力する要素の種別を返す
+	 *
+	 * @param {*} pname
+	 * @returns
+	 */
+	function getTlsElemType(pname) {
+		var _pageName = pname;
+
+		if (/smartSettingConf/.test(_pageName) ||
+			/smartSettingYPreStat/.test(_pageName)) {
+			return 'smartSettingConf';
+
+		} else {
+			return 'else';
+		}
+	}
+
+	var tlsElemType = getTlsElemType(getPageName());
+
+	//tls判定
+	if (!tls12Checker.supported) {
+		// 2018/09/27 ~NG文言表示
+		$('#notice_pcidss_y_tls01').append(response.tls01.domNoService);
+		$('#notice_pcidss_y_tls02').append(response.tls02.domNoService[tlsElemType]);
+		$('#notice_pcidss_y_tls03').append(response.tls03.domNoService);
+	}
+
+	/**
+	 * forkTLSLink - TLS1.2対応・非対応を判定して、引数のjQuery Objectのhrefを書き換える
+	 *
+	 * @param {jQuery Object} $elem
+	 */
+	function forkTLSLink($elem) {
+		if (tls12Checker.supported) {
+			$elem.attr('href', 'https://www.yahoo.co.jp/');
+		} else {
+			$elem.attr('href', 'https://www.softbank.jp/mysoftbank/info-tls/smartlogin/');
+		}
+	}
+
+	forkTLSLink($('.js-tls-link-fork'));
+
+});

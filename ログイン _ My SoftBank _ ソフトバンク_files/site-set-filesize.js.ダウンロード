@@ -1,0 +1,111 @@
+/**
+ *  jQuery setFileSize plugin
+ *  リンク参照先のファイルサイズを取得して表示する
+ *  version: 1.0.0
+ *
+ *  Permission is hereby granted, free of charge, to any person obtaining a
+ *  copy of this software and associated documentation files (the
+ *  "Software"), to deal in the Software without restriction, including
+ *  without limitation the rights to use, copy, modify, merge, publish,
+ *  distribute, sublicense, and/or sell copies of the Software, and to
+ *  permit persons to whom the Software is furnished to do so, subject to
+ *  the following conditions:
+ *
+ *  The above copyright notice and this permission notice shall be included
+ *  in all copies or substantial portions of the Software.
+ *
+ *  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ *  OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ *  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ *  IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ *  CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ *  TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ *  SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+(function ($) {
+  var name_space = 'setFileSize';
+  $.fn[name_space] = function () {
+    var elements = $(this);
+
+    function ajax(url, type, async) {
+      var xhr = false;
+      xhr = window.ActiveXObject ? new ActiveXObject("Microsoft.XMLHTTP") : new XMLHttpRequest(); /* HTTPリクエスト実行 */
+      xhr.open(type, url, async);
+      xhr.send(null);
+      return xhr;
+    }
+
+    function get () {
+      return function () {
+        var $this = $(this);
+        var url = '';
+
+        if( !/^(\/\/cdn\.[^\/]*|\/\/www.softbank.jp|\/[a-zA-Z0-9])/i.test( $this.attr('href') ) ) {
+          return;
+        }
+
+        if( /\/\/cdn\.[^\/]*/.test( $this.attr('href') )){
+          url = $this.attr('href').replace(/\/\/cdn\.[^\/]*/, '') + "?nocash=" + Math.floor(Math.random() * 10000);
+        }else{
+          url = this.href + "?nocash=" + Math.floor(Math.random() * 10000);
+        }
+
+        var xhrObj = ajax(url, "HEAD", true);
+        xhrObj.onreadystatechange = function () {
+          if (xhrObj.readyState === 4 && xhrObj.status === 200) {
+            var fileSize = xhrObj.getResponseHeader("Content-Length");
+            var fileType = xhrObj.getResponseHeader("Content-Type");
+            fileSize = parseInt(fileSize, 10);
+            var units = [
+              [1024 * 1024 * 1024, 'GB'],
+              [1024 * 1024, 'MB'],
+              [1024, 'KB'],
+              [1, 'bytes']
+            ];
+            for (var i = 0; i < units.length; i++) {
+              var unitSize = units[i][0];
+              var unitText = units[i][1];
+              if (fileSize >= unitSize) {
+
+                fileSize = fileSize / unitSize;
+
+                switch(units[i][1]){
+                  case 'MB':
+                    fileSize = Math.round(fileSize * 100) / 100;
+                    break;
+
+                  case 'KB':
+                    fileSize = Math.round(fileSize);
+                    break;
+                }
+                break;
+              }
+            }
+            fileType = fileType.split('/')[1].toUpperCase();
+            return add(fileType, fileSize, unitText);
+          }
+        }
+
+        function add (type, size, unitText) {
+          $this.after( '（'+ size + unitText + '）' );
+        }
+      }
+    }
+    elements.each(get());
+    return this;
+  };
+
+  $(function () {
+    if( $('#contents-body, #str-contents').length > 0 ) {
+      $('#contents-body, #str-contents')
+      .find('a[href$=pdf], a[href$=xls], a[href$=xlsx], a[href$=csv], a[href$=zip], a[href$=wmv], a[href$=asx]')
+      .setFileSize();
+    }
+
+    if ( /^\/mobile\//.test(location.pathname) && $('.fw > #container').length > 0 ) {
+      $('.fw #container')
+      .find('a[href$=pdf], a[href$=xls], a[href$=xlsx], a[href$=csv], a[href$=zip], a[href$=wmv], a[href$=asx]')
+      .setFileSize();
+    }
+  });
+})(jQuery);

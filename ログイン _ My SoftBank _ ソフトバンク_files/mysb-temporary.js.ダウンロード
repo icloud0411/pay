@@ -1,0 +1,113 @@
+$(function () {
+  var ua = navigator.userAgent;
+
+  (function() {
+    //ipad判定
+    if(ua.indexOf('iPad') > 0) {
+      $('body').addClass('is-ipad');
+      $("meta[name='viewport']").attr('content', 'width=' + $('body').width());
+    }
+  })();
+
+  $('.js_btnundisabled').ready(function(){
+    $('.js_btnundisabled').removeClass('disabled');
+  });
+
+  //1000_menu
+  $('.target').removeClass('no-js');
+
+  $(window).on('load orientationchange resize',function(){
+    //iphone横向き判定
+    if(ua.indexOf('iPhone') > 0) {
+      if ($(window).innerWidth() > $(window).innerHeight()) {
+        $('body').addClass('is-iphone-landscape');
+      } else {
+        $('body').removeClass('is-iphone-landscape');
+      }
+    }
+
+    var ww = $(window).innerWidth();
+
+    var footerId = "footer-rf2017-ph1";
+
+    function footerFixed(){
+      //ドキュメントの高さ
+      var dh = $('body').clientHeight;
+      //フッターのtopからの位置
+      document.getElementById(footerId).style.top = "0px";
+      var ft = document.getElementById(footerId).offsetTop;
+      //フッターの高さ
+      var fh = document.getElementById(footerId).offsetHeight;
+      //ウィンドウの高さ
+      if (window.innerHeight){
+        var wh = window.innerHeight;
+      }else if(document.documentElement && document.documentElement.clientHeight != 0){
+        var wh = document.documentElement.clientHeight;
+      }
+      if(ft+fh<wh){
+        document.getElementById(footerId).style.position = "relative";
+        document.getElementById(footerId).style.top = (wh-fh-ft-1)+"px";
+      }
+    }
+
+    //フッターを画面下部に吸着
+    footerFixed();
+
+  });
+
+  $('input:not([type="submit"])').on('blur keyup', function() {
+    var $btnArea = $('.fw .btnArea.inputBtnArrowR');
+    var disabledFlag = false;  // trueなら最後に非活性化させ、falseなら活性化させる
+    // 1つでも空欄があればフラグをtrueとする
+    $('input:not([type="submit"],[type="hidden"])').each(function(index) {
+        if($(this).val().length===0) {
+            disabledFlag = true;
+            return false;
+        }
+        return true;
+    });
+    if($btnArea.hasClass('disabled')) {
+        if(disabledFlag===false) {
+            $btnArea.removeClass('disabled');
+        }
+    } else {
+        if(disabledFlag===true) {
+            $btnArea.addClass('disabled');
+        }
+    }
+  }).keyup();
+
+  if(!($('[src*="mysoftbank/set/data/add/common/09/js/shared/mysb-common-sbidcf.js"]').length)){
+    //パスワードフィールドの文字を表示・非表示
+    $('.switch-blind-img img').on('click',function(){
+      var input_type =  $(this).parent().find('input.blind-change').attr('type');
+      if ( input_type == "password" ) {
+        $(this).parent().find('input.blind-change').attr('type','text');
+      }else if( input_type == "text" ){
+        $(this).parent().find('input.blind-change').attr('type','password');
+      }
+    });
+  }
+
+  // ロード時モーダル表示（load.js）
+  // closeボタン非表示
+  // 背景押下でモーダル閉じる処理をキャンセル
+  // (function(){
+  //   var loadModal = document.querySelectorAll('.j_modal'),
+  //       loadModalBg = document.getElementById('j_modalBg'),
+  //       loadModalClose = document.getElementById('j_modalBoxClose');
+
+  //   // .j_modalに.trigger-hideがあったらロード時にモーダル表示
+  //   for(var i = 0; i < loadModal.length; i++){
+  //     if(loadModal[i].classList.contains('trigger-hide') === true){
+  //       loadModal[i].click();
+  //       loadModalClose.style.display = 'none';
+  //       loadModalBg.style.cursor = 'auto';
+  //       loadModalBg.addEventListener('click', function(e){
+  //         e.stopPropagation();
+  //       })
+  //     }
+  //   }
+  // })();
+
+});

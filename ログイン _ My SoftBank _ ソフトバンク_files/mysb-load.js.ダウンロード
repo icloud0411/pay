@@ -1,0 +1,41 @@
+MYSB_LOAD = (typeof(MYSB_LOAD) != 'undefined') ? MYSB_LOAD : {};
+
+MYSB_LOAD.addisAndroid2 = function() {
+  var e = navigator.userAgent.toLowerCase(),
+  t = navigator.appVersion.toLowerCase();
+
+  // Android2 Android2.2 Android2.3 のチェックとクラス付与
+  if(typeof(SB_CATEGORY) != 'undefined') {
+    SB_CATEGORY.UA.isAndroid2  = e.indexOf("android 2") > 0 ? true : false;
+    SB_CATEGORY.UA.isAndroid22 = e.indexOf("android 2.2") > 0 ? true : false;
+    SB_CATEGORY.UA.isAndroid23 = e.indexOf("android 2.3") > 0 ? true : false;
+
+    if(SB_CATEGORY.UA.isAndroid2)  $("html").addClass("isAndroid2");
+    if(SB_CATEGORY.UA.isAndroid22) $("html").addClass("isAndroid22");
+    if(SB_CATEGORY.UA.isAndroid23) $("html").addClass("isAndroid23");
+  }
+
+  return;
+}
+
+MYSB_LOAD.noValidation = function() {
+  delete SMS_AUTH;
+  SMS_AUTH = {}
+  SMS_AUTH.field = {};
+
+  SMS_AUTH.field.observe = function() { return true };
+  SMS_AUTH.field.validatePage = function() { return true };
+}
+
+MYSB_LOAD.Init = function() {
+  this.addisAndroid2();
+
+  if(typeof(SB_CATEGORY) != 'undefined' && SB_CATEGORY.UA.isAndroid22) {
+    this.noValidation();
+  }
+
+  console.log($("html").attr('class'));
+
+}
+
+MYSB_LOAD.Init();

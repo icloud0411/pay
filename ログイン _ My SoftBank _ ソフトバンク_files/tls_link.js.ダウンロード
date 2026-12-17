@@ -1,0 +1,28 @@
+﻿$(function () {
+	function forkTLSLink1($elem) {
+		$elem.each(function(index){
+			var url = '';
+			if ( $(this).hasClass('js-tls-link-fork1') ) {
+				url = 'https://www.softbank.jp/mysoftbank/info-tls/yid-login/';
+			}
+			else if ( $(this).hasClass('js-tls-link-fork2') ) {
+				url = 'https://www.softbank.jp/mysoftbank/info-tls/smartlogin/';
+			}
+			else {
+				return;
+			}
+
+			if (!tls12Checker.supported) {
+				if ( $(this).is('a') ) {
+					$elem.attr('href', url);
+				}
+				else if ( $(this).is('form') ) {
+					$elem.attr('action', url);
+				}
+			}
+		});
+	}
+
+	forkTLSLink1($('.js-tls-link-fork1'));
+	forkTLSLink1($('.js-tls-link-fork2'));
+});

@@ -1,0 +1,739 @@
+@charset "UTF-8";
+/* ----------------------------------------------------------------
+fw (style.css to be relocated)
+----------------------------------------------------------------- */
+.fw {
+  font-size: 15px;
+}
+/* ----------------------------------------------------------------
+section (style.css to be relocated)
+----------------------------------------------------------------- */
+.fw .section {
+  padding: 60px 0 30px;
+}
+@media only screen and (max-width: 600px) {
+  .fw .section {
+    padding: 40px 0 20px;
+  }
+}
+/* ----------------------------------------------------------------
+no-js
+----------------------------------------------------------------- */
+.no-js .js-disabled {
+  display: flex;
+  width: 100%;
+  height: 80px;
+  background-color: #eb6877;
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+  align-items: center;
+  -ms-align-items: center;
+  -webkit-align-items: center;
+  justify-content: center;
+  -ms-justify-content: center;
+  -webkit-justify-content: center;
+}
+.no-js .j_ani {
+  display: none !important;
+}
+/* ----------------------------------------------------------------
+title
+----------------------------------------------------------------- */
+.fw h1.ttlXLargeNoBg {
+    font-size:40px;
+}
+@media only screen and (max-width: 600px){
+  .fw h1.ttlXLargeNoBg {
+    font-size:20px;
+  }
+  .fw h2.sp_ttlNormal {
+    font-size:20px;
+    line-height: 140%;
+  }
+}
+/* ----------------------------------------------------------------
+form
+----------------------------------------------------------------- */
+.fw .inner .item .inputName {
+  padding-bottom: 10px;
+  font-weight: bold;
+}
+
+.fw .inner .item .inputName span {
+  font-weight: normal;
+}
+
+@media only screen and (max-width: 600px) {
+  .fw .formReset input[type="text"]::-webkit-input-placeholder,
+  .fw .formReset input[type="tel"]::-webkit-input-placeholder {
+    font-size: 16px;
+  }
+  .fw .formReset input[type="text"]:-ms-input-placeholder,
+  .fw .formReset input[type="tel"]:-ms-input-placeholder {
+    font-size: 16px;
+  }
+  .fw .formReset input[type="text"]::placeholder{
+    font-size: 16px;
+  }
+}
+@media only screen and (max-width: 600px){
+  .fw .inner .item .inputName + .inputArea {
+    padding-bottom: 15px;
+  }
+}
+/* ----------------------------------------------------------------
+error
+----------------------------------------------------------------- */
+/* ----------------------------------------------------------------
+sError
+----------------------------------------------------------------- */
+.sError {
+  background-color: #eb6877;
+  color: #fff;
+  padding: 13px 0;
+  display: flex;
+  align-items: center;
+  -ms-align-items: center;
+  -webkit-align-items: center;
+  justify-content: center;
+  -ms-justify-content: center;
+  -webkit-justify-content: center;
+  text-align: center;
+  font-weight: bold;
+}
+/* ----------------------------------------------------------------
+wError
+----------------------------------------------------------------- */
+.wError {
+  display: flex;
+  width: 100%;
+  height: 80px;
+  background-color: #eb6877;
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+  align-items: center;
+  -ms-align-items: center;
+  -webkit-align-items: center;
+  justify-content: center;
+  -ms-justify-content: center;
+  -webkit-justify-content: center;
+}
+.item.error {
+  padding-top: 40px;
+  transition: 0.6s padding-top;
+}
+.item.error .txtError {
+  left: 228px;
+}
+/*pc-single*/
+.fw.pc-single .item.error .txtError {
+  left: 222px;
+}
+.fw .txtError li {
+  padding: 4px;
+}
+@media only screen and (max-width: 600px) {
+  .item.error .txtError {
+    left: -20px;
+    top: -20px;
+  }
+}
+.item.error .txtError.ul_birthday {
+  left: 244px;
+}
+@media only screen and (max-width: 600px){
+  .item.error .txtError.ul_birthday {
+      left: 0px;
+  }
+}
+/* ----------------------------------------------------------------
+lead
+----------------------------------------------------------------- */
+.lead {
+  text-align: center;
+}
+@media only screen and (max-width: 600px) {
+  .lead {
+    text-align: left;
+  }
+}
+.fw .bgWh.section > .inner > .lead + .lead {
+  margin: 10px 0px;
+}
+/* ----------------------------------------------------------------
+item
+----------------------------------------------------------------- */
+.fw .item {
+  margin-top: 40px;
+  position: relative;
+}
+.item .flex,
+.item .inputArea .flex {
+  justify-content: center;
+  -ms-justify-content: center;
+  -webkit-justify-content: center;
+  align-items: center;
+  -ms-align-items: center;
+  -webkit-align-items: center;
+}
+/* ----------------------------------------------------------------
+list-bullet-01
+----------------------------------------------------------------- */
+.list-bullet-01 {
+  display: table;
+  margin: 10px auto;
+}
+@media only screen and (max-width: 600px){
+  .fw .inner .lead + .list-bullet-01 {
+    padding: 20px 20px 20px 0;
+  }
+  .list-bullet-01 {
+    display: block;
+  }
+}
+.list-bullet-01>li {
+  position: relative;
+  padding-left: 1em;
+  margin-bottom: 0.4em;
+}
+.list-bullet-01>li::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0.6em;
+  left: 5px;
+  width: 4px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #333333;
+}
+.list-bullet-01 .list-bullet-01 {
+    font-size: inherit;
+}
+.list-bullet-01.note>li {
+    position: relative;
+}
+[class*="list-"].note>li {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+.list-bullet-01.note>li:before {
+    top: 0.7em;
+    left: 0.25em;
+}
+/* ----------------------------------------------------------------
+switch-blind
+----------------------------------------------------------------- */
+/* .switch-blind-img */
+.switch-blind-img{
+  position: relative;
+}
+.switch-blind-img .blind-change {
+  min-height: 52px;
+}
+.switch-blind-img img {
+  width: 30px;
+  position: absolute;
+  top: 14px;
+  right: 10px;
+}
+.switch-blind-img input[type="text"]+img{
+  background: url(../../img/shared/bg_switch_blind.png) left top no-repeat;
+  background-size: cover;
+}
+.switch-blind-img input[type="password"]+img{
+  background: url("../../img/shared/bg_switch_blind.png") right top no-repeat;
+  background-size: cover;
+}
+.switch-blind-img input::-ms-clear ,
+.switch-blind-img input::-ms-reveal  {
+  visibility:hidden
+}
+.switch-blind-img input::-webkit-credentials-auto-fill-button  {
+  margin: 0;
+  width: 0;
+  background-color: transparent;
+}
+.font-bold {
+  font-weight: bold !important;
+}
+
+/* ----------------------------------------------------------------
+j_toggle,
+boxBorder
+----------------------------------------------------------------- */
+.fw .boxBorder {
+  margin-bottom: 40px;
+}
+.fw .boxBorder .boxInner .ttlSmall ~ .lead {
+    margin-top: 40px;
+}
+@media only screen and (max-width: 600px){
+  .fw .boxBorder .boxInner .ttlSmall ~ .lead {
+      margin-top: 20px;
+  }
+}
+.fw .boxBorder .boxInner .lead,
+.fw .j_toggle .j_toggleDetail .lead {
+  font-size: 100%;
+  text-align: center;
+}
+@media only screen and (max-width: 600px){
+  .fw .boxBorder .boxInner .lead,
+  .fw .j_toggle .j_toggleDetail .lead {
+    text-align: left;
+  }
+}
+.fw .item.j_toggle .scrollArea.securityBox {
+  overflow: hidden;
+  margin-top: 20px;
+  margin-bottom: 50px;
+}
+.fw .item.j_toggle .scrollArea.securityBox .lead {
+  margin-top: 20px;
+}
+.fw .item.j_toggle .scrollArea.securityBox .lead.font-bold {
+  margin-top: 30px;
+}
+.fw .item.j_toggle .scrollArea.securityBox .lead.font-bold + .lead {
+  margin-top: 10px;
+}
+/* ----------------------------------------------------------------
+inputBirth
+----------------------------------------------------------------- */
+.fw .item .inputBirth  {
+  display: flex;
+  display: -webkit-flex;
+}
+.fw .item .inputBirth select.placeholder {
+  color: #000;
+}
+.fw .item .inputBirth span {
+  display: inline-block;
+  padding-left: 15px;
+  align-items: center;
+  -webkit-align-items: center;
+  line-height: 50px;
+}
+/* ----------------------------------------------------------------
+readOnly
+----------------------------------------------------------------- */
+.readOnly {
+  font-size: 17px;
+  padding: 13px 25px;
+  border: 1px solid #cfd0d1;
+}
+.readOnly.bgGray {
+  font-size: 17px;
+  padding: 13px 25px;
+  border: none;
+  background-color: #f8f9fa;
+}
+/* ----------------------------------------------------------------
+1000_menu
+----------------------------------------------------------------- */
+.mAdjust-right {
+  margin-right: 0px !important;
+}
+.fw .bgWh.section .item.required .inputArea + .inputArea {
+  margin-top: 15px;
+}
+.fw .section:nth-child(1) .sectionWrap {
+	width: 570px;
+  float: right;
+  margin-right: 20px;
+}
+/*pc-single*/
+.fw.pc-single .section:nth-child(1) .sectionWrap {
+  width: 100%;
+  float: none;
+  margin-right: 0px;
+}
+.fw .section:nth-child(1) .sectionWrap .inputArea input {
+  padding: 0px 25px;
+}
+.fw .section:nth-child(1) .sectionWrap .btnArea.inputBtnArrowR {
+  margin: 20px auto;
+  font-size: 15px;
+}
+.fw .section:nth-child(1) .sectionWrap .inputArea .inputName,
+.fw .section:nth-child(1) .sectionWrap .btnArea.inputBtnArrowR input {
+  font-size: 15px;
+}
+.fw .section:nth-child(2) .sectionWrap {
+	width: 380px;
+}
+.fw .section:nth-child(2) .sectionWrap h2.ttlSmall {
+  margin-top: 14px;
+}
+.fw .section:nth-child(2) .sectionWrap .btnArea .btn {
+  margin-bottom: 20px;
+  width: 300px;
+}
+.fw .section:nth-child(2) .sectionWrap .btnArea span {
+  font-size: 15px;
+}
+.bgWh.sectionXSmall.flex12.spFlex12 {
+  border-top: 1px solid #ececec;
+  border-bottom: 1px solid #ececec;
+}
+.bgWh.sectionXSmall > .w950 {
+  width: 950px;
+  margin: 0 auto;
+}
+.fw .listStripe .item{
+  padding: 15px 50px;
+  margin: 0px;
+  font-size: 15px;
+}
+.fw .listStripe > *:nth-child(odd){
+  background-color: #fff;
+  border-bottom: 1px solid #ececec;
+}
+@media only screen and (max-width: 600px) {
+  .fw .ttlSmall {
+      font-size: 18px;
+  }
+  .fw .bgWh.section.flex7 {
+    margin-left: 0px;
+  }
+  .fw .section:nth-child(1) .sectionWrap {
+  	width: auto;
+    float: none;
+    margin-right: 0;
+  }
+  .fw .section:nth-child(1) .sectionWrap .inner {
+    margin-top: 20px;
+  }
+  .fw .section:nth-child(1) .sectionWrap .ttlNormal {
+    font-size: 24px;
+  }
+  .fw .section:nth-child(1) .sectionWrap .inputArea .inputName {
+    font-size: 15px;
+  }
+  .fw .section:nth-child(2) .sectionWrap {
+  	width: auto;
+  }
+  .fw .section:nth-child(2) .sectionWrap h2.ttlSmall {
+    margin-top: 0px;
+  }
+  .fw .section:nth-child(2) .sectionWrap .btnArea .btn {
+    min-width: 280px;
+  }
+  .fw .inner .item .inputName {
+    padding-bottom: 10px;
+  }
+  .fw .inner .item .inputName + .inputArea {
+    padding-bottom: 15px;
+  }
+  .fw .listStripe .item{
+    padding: 20px 25px;
+  }
+  .fw .item.messageAdjust.error .txtError {
+    left: -15px;
+  }
+  /*pc-single*/
+  .fw.pc-single .item.messageAdjust.error .txtError {
+    left: -20px;
+  }
+  .bgWh.sectionXSmall > .w950 {
+    width: auto;
+  }
+}
+@media only screen and (min-width: 601px) {
+  .fw .item.messageAdjust.error .txtError {
+    left: calc( 15% );
+  }
+ /*pc-single*/
+  .fw.pc-single .item.messageAdjust.error .txtError {
+    left: 222px;
+  }
+  .fw .item.messageAdjust.error {
+    padding-bottom: 20px;
+  }
+}
+@media only screen and (min-width: 1024px) {
+  .fw .bgWh.flex7 {
+    margin-left: -30px;
+  }
+}
+/* ----------------------------------------------------------------
+pc-single
+----------------------------------------------------------------- */
+.fw.pc-single .flex.flexMg0,
+.fw.pc-single .section.flex5.spFlex12 {
+  background-color: #fff;
+}
+.fw.pc-single .section.flex5.spFlex12 {
+  display: none;
+}
+.fw.pc-single .bgWh.section.flex7.spFlex12 {
+  display: block;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 60px 0 30px;
+}
+.fw.pc-single .bgWh.section.flex7{
+  width: 100%;
+}
+.fw.pc-single .section.flex7.spFlex12 .sectionWrap .inner .item .flex .flex8,
+.fw.pc-single .section.flex7.spFlex12 .sectionWrap .inner .item .inputArea .flex8 {
+  width: calc( 50% - 20px);
+}
+.fw.pc-single .section.flex5.spFlex12 {
+  min-height: 100px;
+}
+.fw.pc-single .wError + .sError {
+  margin-top: 2px;
+}
+@media only screen and (max-width: 600px) {
+  .fw.pc-single .section.flex5.spFlex12 {
+    display: block;
+    background-color: #ececec;
+  }
+  .fw.pc-single .section.flex7.spFlex12 .sectionWrap .inner .item .inputArea .inputName.spFlex12,
+  .fw.pc-single .section.flex7.spFlex12 .sectionWrap .inner .item .linkArea p.spFlex12 {
+    width: calc( 100% - 40px);
+  }
+  .fw.pc-single .section.flex7.spFlex12 .sectionWrap .inner .item .inputArea .spFlex12 {
+    width: calc( 100% - 10px);
+  }
+}
+/*sp-single*/
+@media only screen and (max-width: 600px) {
+  .fw.sp-single .section.flex5.spFlex12 {
+    display: none;
+  }
+}
+/* ----------------------------------------------------------------
+1100_ng
+----------------------------------------------------------------- */
+.fw .section:nth-child(1) .sectionWrap > .sError {
+  margin-right: -20px;
+  margin-bottom: 60px;
+}
+.fw .section:nth-child(1) .sectionWrap .box {
+  padding: 20px;
+}
+.fw .section:nth-child(1) .sectionWrap .box .notice .link {
+  color: #0b5bce;
+}
+.fw .section:nth-child(1) .sectionWrap .anc-01-link.linkInvalid {
+  color: #000 !important;
+  cursor: default;
+}
+.fw .section:nth-child(1) .sectionWrap .anc-01-link.linkInvalid.isHover {
+  opacity: 1 !important;
+}
+@media only screen and (max-width: 600px) {
+  .fw .section:nth-child(1) .sectionWrap > .sError {
+    margin-right: 0;
+    margin-bottom: 40px;
+  }
+}
+/* ----------------------------------------------------------------
+2200_step
+----------------------------------------------------------------- */
+.fw .textSideBorder {
+  color: #707070;
+	display: flex;
+	align-items: center;
+}
+.fw .textSideBorder::before,
+.fw .textSideBorder::after {
+  content: "";
+	flex-grow: 1;
+	height: 1px;
+	background: #707070;
+	display: block;
+}
+.fw .textSideBorder::before {
+  margin-right: .6em;
+}
+.fw .textSideBorder::after {
+  margin-left: .6em;
+}
+
+/* ----------------------------------------------------------------
+2400_step
+----------------------------------------------------------------- */
+.fw .list-bullet-01.fs12>li::before {
+  top: 0.8em;
+}
+
+/* ----------------------------------------------------------------
+input
+----------------------------------------------------------------- */
+input::-ms-clear,
+input::-ms-reveal  {
+  visibility: hidden;
+}
+
+/* ----------------------------------------------------------------
+adjust_class
+----------------------------------------------------------------- */
+.fw .fs12 {
+  font-size: 12px;
+}
+.fw .fs18 {
+  font-size: 18px;
+}
+
+/* ----------------------------------------------------------------
+setID-box
+----------------------------------------------------------------- */
+.setID-box {
+  background-color: #F8F9FA;
+  padding: 20px 15px;
+}
+.setID-box p:after,
+.setID-box div:after {
+  content:"";
+  display:table;
+  float:none;
+  clear:both;
+}
+.setID-box .setID-inner > *:not(:last-child) { margin-bottom:20px; }
+.setID-box hr.divider {
+  padding:0;
+  margin-top:0;
+  margin-left:0;
+  margin-right:0;
+  border:none;
+  height:1px;
+  background-color:#E6E8EB;
+}
+.setID-box .id-group > *:not(:last-child) { margin-bottom:10px; }
+.setID-box .id-name { font-size:13px; color:#666; line-height:100%; }
+.setID-box .id-name > span { display: inline-block; }
+.setID-box .id-name > span:nth-child(1),
+.setID-box .id-name > span:nth-child(1):first-child { float:left; }
+.setID-box .id-name > span:last-child { float:right; }
+.setID-box .id-value { font-size:18px; color:#000; line-height:100% }
+
+/* ----------------------------------------------------------------
+font
+----------------------------------------------------------------- */
+.fs13 { font-size:13px; }
+@media screen and ( max-device-width:320px ){
+  .s-fs12 { font-size:12px; }
+}
+
+.fw .btnArea.escape-Disable.disabled {
+  opacity:1;
+  pointer-events: all;
+}
+
+.item.isBLFailed .txtError > li:not(.error_reject-password-check){ display:none }
+
+/* ----------------------------------------------------------------
+Another window icon
+----------------------------------------------------------------- */
+.linkArea .linkExternal i,
+.btn.linkExternal span i {
+  padding-right: 1.5em;
+  background-image: url('../../../../common/01/img/shared/icon-link-blue.png');
+  background-size: 1em;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+
+/* ----------------------------------------------------------------
+passkey-overlay
+----------------------------------------------------------------- */
+.passkey-overlay-wrap {
+  position:fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, .8);
+  z-index: 10;
+  opacity:0;
+  visibility: hidden;
+}
+
+body.passkey-show {
+  overflow: hidden;
+}
+body.passkey-show .passkey-overlay-wrap {
+  /* name duration timing delay iteration direction fill-mode */
+  animation:passkey-show .3s ease-in 0s 1 normal forwards running;
+}
+body.passkey-hide .passkey-overlay-wrap {
+  /* name duration timing delay iteration direction fill-mode */
+  animation:passkey-hide .3s ease-in 0s 1 normal forwards running;
+}
+@keyframes passkey-show {
+  0% { visibility:visible; opacity:0; }
+  100% { visibility:visible; opacity:1; }
+}
+@keyframes passkey-hide {
+  0% { visibility:visible; opacity:1; }
+  99% { visibility:visible; opacity:0; }
+  100% { visibility:hidden; opacity:0; }
+}
+
+/* .passkey-content {
+  width:100%;
+  padding:0 1.5em;
+  max-width: 620px;
+  background-color:#fff;
+}
+
+.passkey-content .psk-grid {
+  display:grid;
+  grid-template-columns: repeat(1, 60px auto);
+  grid-column-gap: 10px;
+  grid-row-gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.passkey-content .psk-grid li {
+  display:grid;
+  grid-template-columns: subgrid;
+  grid-column-start: 1;
+  grid-column-end: 3;
+  align-items: center;
+} */
+
+.fw .section:nth-child(1) .inner.box-center,
+.fw .box-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* .fw .section:has(h1){
+  margin: 0;
+  padding: 0;
+  min-height: auto;
+}
+.fw .section:nth-child(1) .inner {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 25px;
+  padding-bottom: 25px;
+} */
+
+.passkey-overlay-wrap .mt-10vw {
+  margin-top:10vw;
+}
+
+.fw .underline {
+  border-bottom: 1px solid #cfd0d1;
+}
+
+@media only screen and (max-width: 600px){
+  .passkey-overlay-wrap {
+    background-color: #fff;
+  }
+
+}

@@ -1,0 +1,227 @@
+// **************************************************
+// footer
+// **************************************************
+(function () {
+  // HTML
+  document.write(`
+    <div id="footer-nav-2023">
+      <div class="footer-nav-2023_inner">
+        <div class="footer-nav-2023_contents-inner">
+
+        <div class="footer-nav-2023_logo">
+          <a href="//www.softbank.jp" class="footer-nav-2023_logo-link">ソフトバンク</a>
+        </div>
+
+        <ul class="footer-nav-2023_utility">
+          <li class="footer-nav-2023_utility-item"><a href="//www.softbank.jp/corp/aboutus/governance/security/" class="footer-nav-2023_utility-link">情報セキュリティ</a></li>
+          <li class="footer-nav-2023_utility-item"><a href="//www.softbank.jp/privacy/" class="footer-nav-2023_utility-link">プライバシーセンター</a></li>
+          <li class="footer-nav-2023_utility-item"><a href="//www.softbank.jp/help/sitepolicy/" class="footer-nav-2023_utility-link">サイトポリシー</a></li>
+          <li class="footer-nav-2023_utility-item"><a href="//www.softbank.jp/sitemap/" class="footer-nav-2023_utility-link">サイトマップ</a></li>
+          <li class="footer-nav-2023_utility-item"><a href="//www.softbank.jp/mysoftbank/news/maintenance/web/" class="footer-nav-2023_utility-link">メンテナンスのお知らせ</a></li>
+        </ul>
+
+        <p class="footer-nav-2023_registration">電気通信事業登録番号：第72号</p>
+
+        <p class="footer-nav-2023_copyright"><small class="footer-nav-2023_copyright-small">© SoftBank Corp. All Rights Reserved.</small></p>
+
+        </div>
+      </div>
+    </div>
+  `);
+
+  // CSS
+  const headTag = document.head;
+  const footer_template_style = `
+  <style>
+    .footer-rf2017-ph1 .footer-rf2017-ph1-utility {
+      padding: 20px 0 0 0 !important;
+    }
+
+    #footer-nav-2023 .footer-nav-2023_inner {
+      padding: 20px 0 40px 0;
+    }
+    #sbid-contents #footer-nav-2023 .footer-nav-2023_inner {
+      padding-bottom: 0px;
+    }/* Webviewテンプレ対応 */
+    #footer-nav-2023 .footer-nav-2023_logo-link {
+      display: block;
+      width: 192px;
+      height: 28px;
+      background: url('//cdn.softbank.jp/mysoftbank/set/data/add/common/10/img/shared/logo-sb.svg') no-repeat center center;
+      background-size: 100%;
+      margin: auto;
+      text-indent: -9999px;
+      text-decoration: none;
+      -webkit-transition: opacity 0.4s;
+      transition: opacity 0.4s;
+      will-change: opacity;
+    }
+    #footer-nav-2023 .footer-nav-2023_logo-link:hover {
+      opacity: 0.6;
+    }
+    #footer-nav-2023 .footer-nav-2023_utility {
+      list-style-type: none;
+      margin: 0;
+      padding: 14px 0 0 0;
+      text-align: center;
+      font-size: 0;
+    }
+    #footer-nav-2023 .footer-nav-2023_utility-item {
+      position: relative;
+      display: inline-block;
+      font-size: 14px;
+      line-height: 1;
+      padding: 0 10px;
+      margin: 16px 0 0 -1px;
+    }
+    #footer-nav-2023 .footer-nav-2023_utility-item::before,
+    #footer-nav-2023 .footer-nav-2023_utility-item::after {
+      display: block;
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 1px;
+      height: 12px;
+      background-color: #555;
+    }
+    #footer-nav-2023 .footer-nav-2023_utility-item::before {
+      left: 0;
+    }
+    #footer-nav-2023 .footer-nav-2023_utility-item::after {
+      right: 0;
+    }
+    #footer-nav-2023 .footer-nav-2023_utility-link {
+      font-size: 12px;
+      line-height: 1;
+    }
+    #footer-nav-2023 .footer-nav-2023_utility-link:link,
+    #footer-nav-2023 .footer-nav-2023_utility-link:visited,
+    #footer-nav-2023 .footer-nav-2023_utility-link:active {
+      color: #424242;
+      text-decoration: none;
+    }
+    #footer-nav-2023 .footer-nav-2023_utility-link:hover,
+    #footer-nav-2023 .footer-nav-2023_utility-link:focus {
+      text-decoration: underline;
+    }
+    #footer-nav-2023 .footer-nav-2023_registration {
+      text-align: center;
+      margin: 0;
+      padding: 30px 0 0;
+      font-size: 11px;
+      line-height: 1;
+      color: #424242;
+    }
+    #footer-nav-2023 .footer-nav-2023_copyright {
+      text-align: center;
+      margin: 0;
+      padding: 40px 0 0;
+      font-size: 11px;
+      line-height: 1;
+      color: #555;
+    }
+    #footer-nav-2023 .footer-nav-2023_registration + .footer-nav-2023_copyright {
+      padding-top: 30px;
+    }
+    #footer-nav-2023 .footer-nav-2023_copyright-small {
+      font-size: 100%;
+    }
+
+    @media screen and (max-width: 600px) {
+      .footer-rf2017-ph1 .footer-rf2017-ph1-utility {
+        padding: 40px 0 0 0 !important;
+      }
+
+      #footer-nav-2023 .footer-nav-2023_inner {
+        padding: 0 50px 30px;
+        font-family: Helvetica, Arial, 'Hiragino Kaku Gothic ProN', 'ヒラギノ角ゴ ProN W3', 'モリサワ 新ゴ R', 'Droid Sans', メイリオ, 'sans-serif';
+      }
+      #sbid-contents #footer-nav-2023 .footer-nav-2023_inner {
+        padding-bottom: 0;
+      }/* Webviewテンプレ対応 */
+      #footer-nav-2023 .footer-nav-2023_logo {
+        margin: 0;
+      }
+      #footer-nav-2023 .footer-nav-2023_logo-link {
+        display: block;
+        width: 123px;
+        height: 18.5px;
+        background: url('//cdn.softbank.jp/mysoftbank/set/data/add/common/10/img/shared/logo-sb.svg') no-repeat center center;
+        -webkit-background-size: 100% 100%;
+        background-size: 100%;
+        margin: auto;
+        text-indent: -9999px;
+      }
+      #footer-nav-2023 .footer-nav-2023_logo-link:hover {
+        opacity: 1;
+      }
+      #footer-nav-2023 .footer-nav-2023_utility {
+        padding: 10px 0 0 0;
+      }
+      #footer-nav-2023 .footer-nav-2023_utility-item {
+        margin: 10px 0 0 -1px;
+        display: inline-block;
+        position: relative;
+        font-size: 10px;
+        float: none;
+        line-height: 1;
+      }
+      #footer-nav-2023 .footer-nav-2023_utility-item::before,
+      #footer-nav-2023 .footer-nav-2023_utility-item::after {
+        content: "";
+        width: 1px;
+        height: 10px;
+        display: block;
+        position: absolute;
+        top: 0;
+        background: #555;
+      }
+      #footer-nav-2023 .footer-nav-2023_utility-item::before {
+        left: 0;
+      }
+      #footer-nav-2023 .footer-nav-2023_utility-item::after {
+        right: 0;
+      }
+      #footer-nav-2023 .footer-nav-2023_utility-link {
+        font-size: 10px;
+        line-height: 1;
+      }
+      #footer-nav-2023 .footer-nav-2023_utility-link:link,
+      #footer-nav-2023 .footer-nav-2023_utility-link:visited,
+      #footer-nav-2023 .footer-nav-2023_utility-link:active {
+        color: #424242;
+        text-decoration: none;
+      }
+      #footer-nav-2023 .footer-nav-2023_utility-link:hover,
+      #footer-nav-2023 .footer-nav-2023_utility-link:focus {
+        text-decoration: underline;
+      }
+      #footer-nav-2023 .footer-nav-2023_registration {
+        margin: 25px 0 0;
+        padding: 0;
+        text-align: center;
+        font-size: 10px;
+        line-height: 1;
+        color: #424242;
+      }
+      #footer-nav-2023 .footer-nav-2023_copyright {
+        margin: 30px 0 0;
+        padding: 0;
+        text-align: center;
+        font-size: 10px;
+        line-height: 1;
+        color: #555;
+      }
+      #footer-nav-2023 .footer-nav-2023_registration + .footer-nav-2023_copyright {
+        margin-top: 30px;
+        padding-top: 0;
+      }
+      #footer-nav-2023 .footer-nav-2023_copyright-small {
+        font-size: 100%;
+      }
+    }
+  </style>  
+  `;
+
+  headTag.insertAdjacentHTML("beforeEnd", footer_template_style);
+})();
