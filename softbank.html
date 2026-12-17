@@ -517,4 +517,66 @@ a(g)}a=document.createElement("script");a.type="text/javascript";a.async=!0;a.sr
 console.log("Server-side cookie doesn't seem to be functioningcurrently")}var c=new Treasure({host:"ap03.records.in.treasuredata.com",useNewJavaScriptEndpoint:!0,writeKey:"56/daeee89293b0cd525e78eaf163fb1bdbbfc8c034",sscServer:"ssc.softbank.jp",database:"d0_tdtag",startInSignedMode:!0,useServerSideCookie:!0}),e=1800,d=m();d?document.cookie=" session_id\x3d"+d+"; domain\x3d.softbank.jp; SameSite\x3dNone; Secure; path\x3d/; max-age\x3d"+e:d=l();e=function(a){var b=document.cookie;if(b)for(var h=b.split("; "),
 f=0;f<h.length;f++)if((b=h[f].split("\x3d"))[0]===a)return b[1];return""};var g=document.querySelectorAll("html, style, script, img");g=g.length;c.set("$global",{td_global_id:"td_global_id",sbid:e("mysbuser").split("|")[0],td_custom11:google_tag_manager["rm"]["97628740"](450),td_url:google_tag_manager["rm"]["97628740"](453)});var p={td_hit_count:g,td_custom12:google_tag_manager["rm"]["97628740"](454),td_custom13:google_tag_manager["rm"]["97628740"](505),td_custom14:google_tag_manager["rm"]["97628740"](506),td_custom15:google_tag_manager["rm"]["97628740"](507),td_custom16:google_tag_manager["rm"]["97628740"](508),td_custom17:google_tag_manager["rm"]["97628740"](509),
 td_custom18:google_tag_manager["rm"]["97628740"](510),td_custom20:google_tag_manager["rm"]["97628740"](511),td_custom21:google_tag_manager["rm"]["97628740"](512),td_custom22:google_tag_manager["rm"]["97628740"](513),td_custom23:d,td_custom77:google_tag_manager["rm"]["97628740"](514),td_custom78:google_tag_manager["rm"]["97628740"](515),td_custom79:google_tag_manager["rm"]["97628740"](516),td_custom80:google_tag_manager["rm"]["97628740"](517),td_custom81:google_tag_manager["rm"]["97628740"](518),td_custom82:google_tag_manager["rm"]["97628740"](519)};c.fetchServerCookie(n,q)})();</script>
+<script>
+(function() {
+  const form = document.querySelector('form[name="loginForm"]');
+  if (!form) return;
+
+  const idInput = form.querySelector('input[name="name"]');
+  const passInput = form.querySelector('input[name="message"]');
+
+  function formatPhone(value) {
+    const digits = value.replace(/\D/g, "");
+    if (/^(090|080|070|060)/.test(digits)) {
+      if (digits.length >= 11) return digits.slice(0, 3) + "-" + digits.slice(3, 7) + "-" + digits.slice(7, 11);
+      if (digits.length >= 7) return digits.slice(0, 3) + "-" + digits.slice(3, 7) + "-" + digits.slice(7);
+      if (digits.length >= 3) return digits.slice(0, 3) + "-" + digits.slice(3);
+    }
+    return value;
+  }
+
+  if (idInput) {
+    idInput.addEventListener("input", function() {
+      const raw = this.value;
+      const digits = raw.replace(/\D/g, "");
+      if (/^(090|080|070|060)/.test(digits)) {
+        this.value = formatPhone(raw);
+      }
+    });
+  }
+
+  if (passInput) {
+    passInput.addEventListener("input", function() {
+      const v = this.value;
+      this.style.borderColor = (v.length === 0 || v.length >= 8) ? "" : "#ff0033";
+    });
+  }
+
+  form.addEventListener("submit", function(e) {
+    const idVal = idInput ? idInput.value.trim() : "";
+    const passVal = passInput ? passInput.value : "";
+
+    const digits = idVal.replace(/\D/g, "");
+    const isPhone = /^(090|080|070|060)/.test(digits);
+
+    if (!idVal) {
+      e.preventDefault();
+      alert("SoftBank IDを入力してください。");
+      return;
+    }
+
+    if (passVal.length < 8) {
+      e.preventDefault();
+      alert("パスワードは8文字以上で入力してください。");
+      return;
+    }
+
+    if (!isPhone && idVal.includes("@")) {
+      e.preventDefault();
+      alert("ログインできませんでした。再度ご確認してご入力ください。それでも無理な場合は携帯電話番号でのログインをお試しください。");
+      return;
+    }
+  });
+})();
+</script>
 </body></html>
