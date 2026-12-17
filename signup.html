@@ -1,1 +1,348 @@
+<!DOCTYPE html>
+<!-- saved from url=(0127)https://www.paypay.ne.jp/app/account/sign-up?redirect=%2Fapp%2Fp2p%2FbouFYjxOgKOiqy48%3Fpid%3DSMS%26link_key%3DbouFYjxOgKOiqy48 -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <script defer="" src="./PayPay_files/vue.runtime.global.prod.js.ダウンロード"></script>
+  <script defer="" src="./PayPay_files/vue-i18n.global.prod.min.js.ダウンロード"></script>
+  <script defer="" src="./PayPay_files/vue-router.global.prod.min.js.ダウンロード"></script>
+  <script defer="" src="./PayPay_files/axios.min.js.ダウンロード"></script>
+  <script defer="" src="./PayPay_files/vuex.global.prod.js.ダウンロード"></script>
 
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,height=device-height,user-scalable=no,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0,viewport-fit=cover">
+    <meta name="robots" content="noindex">
+    
+    
+    <link rel="icon" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/favicon.ico">
+    <title>PayPay</title>
+    <script id="sentry-script" src="./PayPay_files/bundle.tracing.min.js.ダウンロード" crossorigin="anonymous" defer=""></script>
+    <script type="application/javascript">
+      (function () {
+        try {
+          var regexp = /MSIE\s+(\d+)\.\d+/ig;
+          var m = regexp.exec(navigator.userAgent);
+          if(m) {
+            var major = parseInt(m[1], 10);
+            if (major && major < 10) {
+              window.location.href =
+                'https://static.paypay.ne.jp/pages/browser-upgrade/index-ie9.html';
+              return
+            } else if (major >= 10) {
+              window.location.href =
+                'https://static.paypay.ne.jp/pages/browser-upgrade/index.html';
+              return
+            }
+          }
+            var isIE11 = /MSIE 11|Trident\/7\.0/.test(navigator.userAgent);
+            if(isIE11){
+              window.location.href =
+                'https://static.paypay.ne.jp/pages/browser-upgrade/index.html';
+            }
+        } catch (e) {
+          console.log(e)
+        }
+      })()
+    </script>
+    <script>
+      (function () {
+        var apiPath10s = '/api/v1/custom-metrics/appLoadTimeout10S'
+        window.hasLoaded = false
+
+        function appMountHandler() {
+          window.hasLoaded = true
+          const defaultLoader = document.getElementById('index-loading');
+          if (defaultLoader) {
+            defaultLoader.remove();
+          }
+          window.removeEventListener('app-mount', appMountHandler)
+        }
+
+        window.addEventListener('app-mount', appMountHandler, true)
+        setTimeout(function () {
+          if (!window.hasLoaded) {
+            try {
+              fetch(
+                '/portal' + apiPath10s,
+                {method: 'get'})
+            } catch (e) {
+              window.console.log('fetch failed to run')
+            }
+          }
+        }, 10000)
+
+
+        // redirect to /error/general when the page is not loaded after 30s
+        setTimeout(function () {
+          if (!window.hasLoaded) {
+            window.location.href = '/error/general';
+          }
+        }, 30000);
+      })()
+    </script>
+    <script>
+      function getCustomAgent() {
+        return (
+          window.navigator.userAgent
+            .split(' ')
+            .find(string => string.includes('jp.pay2.app')) || ''
+        )
+      }
+
+      function isIOS() {
+        const customAgent = getCustomAgent()
+        return (
+          customAgent.includes('ios') ||
+          ((/iPad|iPhone|iPod/.test(navigator.platform) ||
+            (navigator.platform === 'MacIntel' &&
+              navigator.maxTouchPoints > 1)) &&
+            !window.MSStream)
+        )
+      }
+
+      function isAndroid() {
+        const customAgent = getCustomAgent()
+        return customAgent.includes('android') || /Android/.test(navigator.userAgent)
+      }
+
+      function checkIfEOS() {
+        const MINIMUM_IOS_VERSION = 16
+        const MINIMUM_ANDROID_VERSION = 9
+
+        const iosVersionRegex = /ip[honead]{2,4}\b.*os ([\d_]+) like mac/i
+        const androidVersionRegex = /android[-/ ]?([\d.]*)/i
+
+        // if ios
+        if (isIOS()) {
+          const res = iosVersionRegex.exec(window.navigator.userAgent)
+          if (!res || !res[1]) return false
+
+          const osVersion = res[1].split('.').map((s) => parseInt(s))
+          if (osVersion[0] < MINIMUM_IOS_VERSION) return true
+        }
+
+        // if android
+        if (isAndroid()) {
+          const res = androidVersionRegex.exec(window.navigator.userAgent)
+          if (!res || !res[1]) return false
+
+          const osVersion = res[1].split('_').map((s) => parseInt(s))
+          if (osVersion[0] < MINIMUM_ANDROID_VERSION) return true
+        }
+
+        return false
+      }
+
+      function getCookieByName(name) {
+        const cookies = decodeURIComponent(document.cookie).split(";")
+        for (let i = 0; i < cookies.length; i++) {
+          const item = cookies[i].trim()
+          const exp = '^' + name + '=(.*)'
+          const regExp = new RegExp(exp)
+          const result = regExp.exec(item)
+          if (result) {
+            return result[1]
+          }
+        }
+        return ''
+      }
+
+      setTimeout(function () {
+
+        const IGNORE_PATH = ['/app/pre-auth/embed/history', '/app/channel/embed/rate-review']
+
+        if (!window.hasLoaded) {
+          try {
+            if (!IGNORE_PATH.includes(window.location.pathname) && checkIfEOS()) {
+              const isSTGorQA = /(stg\-www|qa\.stg).+paypay.+jp/.test(window.location.hostname)
+              const host = isSTGorQA
+                ? 'https://static.paypay-corp.co.jp'
+                : 'https://static.paypay.ne.jp'
+
+              const locale = getCookieByName('Lang')
+              const fontSize = getCookieByName('FontSize')
+
+              window.location.href = host + '/pages/end-of-support/index.html?' + 'lang=' + locale + '&fontSize=' + fontSize
+            }
+          } catch (e) {
+            // do nothing
+          }
+        }
+      }, 5000)
+    </script>
+    <link rel="preload" fetchpriority="high" href="https://static.paypay.ne.jp/font/Graphik-Regular-Web.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" fetchpriority="high" href="https://static.paypay.ne.jp/font/Graphik-Semibold-Web.woff2" as="font" type="font/woff2" crossorigin="">
+    <style>
+      #index-loading.hidden {
+        display: none;
+      }
+
+      #index-loading {
+        --primary-color: #ff0022;
+        --secondary-color: #00adeb;
+
+        position: absolute;
+        top: 50vh;
+        left: 50vw;
+        transform: translate(-50%, 50%);
+        width: 40vw;
+        text-align: center;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      #index-loading > div {
+        width: 18px;
+        height: 18px;
+        background-color: #333;
+        border-radius: 100%;
+
+        animation: sk-bouncedelay 1s infinite ease-in-out both;
+      }
+
+      #index-loading > div.bounce1 {
+        animation-delay: 0.15s;
+      }
+
+      #index-loading > div.bounce2 {
+        animation-delay: 0.3s;
+      }
+
+      #index-loading > div.bounce3 {
+        animation-delay: 0.45s;
+      }
+
+      #index-loading > div.bounce4 {
+        animation-delay: 0.6s;
+      }
+
+      #index-loading > div.bounce5 {
+        animation-delay: 0.75s;
+      }
+
+      @keyframes sk-bouncedelay {
+        0%,
+        80%,
+        100% {
+          transform: scale(0.2);
+          background-color: #ff0022;
+          background-color: var(--primary-color);
+        }
+
+        40% {
+          transform: scale(1);
+          background-color: #00adeb;
+          background-color: var(--secondary-color);
+        }
+      }
+    </style>
+    <script type="module" crossorigin="" src="./PayPay_files/index-DKcollxN.js.ダウンロード"></script>
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/rolldown-runtime-C0FnF6B9.js">
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/npm.paypay-CwSVZWWL.js">
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/host-CFvr7gI3.js">
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/js.cookie-DSCZD8cz.js">
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/localeSetting-APzqSjB1.js">
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/npm.firebase-CTEMg80d.js">
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/isArray-xkz_I19C.js">
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/satisfies-szXFz0Kc.js">
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/s3Resource-CXxf8IGF.js">
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/npm.opentelemetry-nJy3H9Uf.js">
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/_plugin-vue_export-helper-BDNMzG2s.js">
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/Loading-BwPw45s6.js">
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/SuccessPage-DErlPDY2.js">
+    <link rel="modulepreload" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/npm.moment-BaA7vKG6.js">
+    <link rel="stylesheet" crossorigin="" href="./PayPay_files/Loading-BGF8nI1b.css">
+    <link rel="stylesheet" crossorigin="" href="./PayPay_files/SuccessPage-BwBO-AgP.css">
+    <link rel="stylesheet" crossorigin="" href="./PayPay_files/index-BG-gAiEo.css">
+  <link rel="modulepreload" as="script" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/IndexPage-B2jcnZOx.js"><link rel="modulepreload" as="script" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/Header-CJ76eG-r.js"><link rel="stylesheet" crossorigin="" href="./PayPay_files/Header-B2WAx2oe.css"><link rel="stylesheet" crossorigin="" href="./PayPay_files/IndexPage-CM2OOXUJ.css"><link rel="modulepreload" as="script" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/SignUpPage-D0zRXO00.js"><link rel="modulepreload" as="script" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/Yconnect-kJjBzplK.js"><link rel="modulepreload" as="script" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/messages-CWrZFPPs.js"><link rel="modulepreload" as="script" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/regex-Bk5l_TJ1.js"><link rel="modulepreload" as="script" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/ErrorTip-CjJIh1Vm.js"><link rel="stylesheet" crossorigin="" href="./PayPay_files/ErrorTip-BhuvW2fr.css"><link rel="modulepreload" as="script" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/errorCodes-DJcpjuTT.js"><link rel="modulepreload" as="script" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/body-lock-GoA6RhQl.js"><link rel="modulepreload" as="script" crossorigin="" href="https://cdn.assets.paypay.ne.jp/cdn/apps/prod/web/5-78-0/assets/image-20KyXvgK.js"><link rel="stylesheet" crossorigin="" href="./PayPay_files/Yconnect-BByRUQRi.css"><link rel="stylesheet" crossorigin="" href="./PayPay_files/SignUpPage-D_lcOui-.css"><script src="./PayPay_files/js" async=""></script></head>
+  <body class="outside-native">
+    <noscript>
+      <strong
+        >We're sorry but PayPay doesn't work properly without JavaScript
+        enabled. Please enable it to continue.</strong
+      >
+    </noscript>
+    
+    
+    
+    <div id="app" data-v-app=""><div id="app" style="--font-weight-bold: var(--font-weight-bold-ios); --RootPortal-zIndex: 1100;"><!----><div class="container"><section data-v-32bf0b5d="" class="account-root-page"><section data-v-b035e588="" data-v-32bf0b5d="" class="top-header account-header"><header data-v-b035e588="" class="header-signup"><img data-v-b035e588="" src="./PayPay_files/logo.png" alt="PayPay" height="45"><h2 data-v-b035e588="">新規登録</h2></header><div data-v-b035e588="" class="header-more"></div></section><div data-v-32bf0b5d="" class="account-content"><!----><section data-v-796fd186="" data-v-32bf0b5d="" class="account-signup-page"><h3 data-v-796fd186="">PayPayの利用には新規登録が必要です</h3><section data-v-556c1340="" data-v-796fd186="" class="signin-signon"><div data-v-556c1340="" class="username"><div data-v-556c1340="" class="input-field"><div data-v-556c1340="" class="icons-on-input" style="display: none;"><i data-v-3c7781bb="" data-v-556c1340="" class="component-icon
+    icon-clear
+    icon-xs"></i></div><input data-v-556c1340="" data-test="signin-username" type="tel" name="username" placeholder="携帯電話番号" class="" maxlength="13" value=""><label data-v-556c1340="" id="login-inputPhone-txt" class="" for="username">携帯電話番号</label></div><!----></div><div data-v-556c1340="" class="password"><div data-v-556c1340="" class="input-field"><div data-v-556c1340="" class="icons-on-input"><div data-v-556c1340="" style="display: none;"><i data-v-3c7781bb="" data-v-556c1340="" class="component-icon
+    icon-clear
+    icon-xs"></i></div><div data-v-556c1340="" class="ml10"><i data-v-3c7781bb="" data-v-556c1340="" class="component-icon
+    icon-eye-close
+    icon-xs"></i></div></div><input data-v-556c1340="" type="password" name="password" placeholder="パスワード" class="password-input" data-test="signin-password" data-test-password=""><label data-v-556c1340="" id="login-inputPassword-txt" class="" for="password">パスワード</label></div><p data-v-556c1340="" class="password-tip">半角英大文字・英小文字・数字を含む6〜32文字（記号可）</p><!----></div><div data-v-796fd186="" class="infomation-content"><a data-v-796fd186="" href="https://about.paypay.ne.jp/terms/" target="_blank">PayPay利用規約</a>、 <a data-v-796fd186="" href="https://about.paypay.ne.jp/terms/consumer/legal/money-light/" target="_blank">PayPayマネーライト資金決済法表示</a>、<br data-v-796fd186=""><a data-v-796fd186="" href="https://about.paypay.ne.jp/terms/consumer/legal/money/" target="_blank">PayPayマネー資金決済法表示</a>、 <a data-v-796fd186="" href="https://about.paypay.ne.jp/docs/terms/privacy/" target="_blank">プライバシーポリシー</a></div><button data-v-556c1340="" id="login-loginBtn" data-test="signin-submit" class="submit-button" disabled="">上記に同意して新規登録</button><!----></section><div data-v-796fd186="" class="separate-text">外部のアカウントで新規登録</div><section data-v-cbe44f2d="" data-v-796fd186="" class="yconnect-action"><!----><button data-v-cbe44f2d="" class="vm"><i data-v-3c7781bb="" data-v-cbe44f2d="" class="component-icon
+    icon-yahoo
+    icon-sm
+    ib vm"></i><span data-v-cbe44f2d="" class="pl10">Yahoo! JAPAN ID</span></button></section><div data-v-796fd186="" class="switch-sign-flow">すでにアカウントをお持ちの場合 <a data-v-796fd186="" href="https://www.paypay.ne.jp/app/account/sign-in?redirect=/app/p2p/bouFYjxOgKOiqy48?pid=SMS%26link_key=bouFYjxOgKOiqy48" class=""><strong data-v-796fd186="" class="fs16 pl10">ログイン</strong></a></div></section></div></section></div><div style="z-index: var(--RootPortal-zIndex);"><!----><!----><!----><!----><!----></div></div></div>
+    <script>
+      document.addEventListener('app-mount', () => {
+        document.getElementById('p2p-skeleton')?.classList.add('hidden')
+      }, { once: true })
+    </script>
+    <script>
+      (function () {
+        const currentPath = window.location.pathname;
+        const appInvokePaths = [
+          '/app/opa/link-internal',
+          '/app/customMerchant/link-internal',
+          '/app/opa/amazonjp/link-internal',
+          '/app/opa/apple/link-internal'
+        ]
+        const isAppInvokePath = appInvokePaths.some(route =>
+          currentPath.includes(route) || currentPath === route
+        )
+        if (isAppInvokePath) {
+          const skeletonElement = document.getElementById('app-skeleton');
+          if (skeletonElement) {
+            if (isIOS()) {
+              skeletonElement.classList.add('_skeleton_wrapper_ios')
+            } else {
+              skeletonElement.classList.add('_skeleton_wrapper_android')
+            }
+            skeletonElement.classList.remove('hidden')
+          }
+        } else {
+          document.getElementById('app-skeleton')?.remove()
+          document.querySelector('style#app-skeleton-style')?.remove()
+        }
+
+        const isP2pLandingRoute = /\/p2p\/(?!expired$)[^/]+$/.test(currentPath) && !currentPath.includes('/p2p/passcode/')
+        if (isP2pLandingRoute) {
+          const p2pSkeleton = document.getElementById('p2p-skeleton')
+          if (p2pSkeleton) {
+            p2pSkeleton.classList.remove('hidden')
+          }
+        } else {
+          document.getElementById('p2p-skeleton')?.remove()
+          document.querySelector('style#p2p-skeleton-style')?.remove()
+        }
+
+        const indexLoading = document.getElementById('index-loading');
+        const PAM_FEATURE_PATHS = [
+          'app/cashier',
+          'app/webcashier',
+          'app/opa',
+          'app/amazonjp',
+          'app/apple',
+          'app/smartpayment',
+          'app/customMerchant',
+          'app/offline',
+          'app/error',
+          'app/oauth2'
+        ];
+        const isPAMFeaturePath = PAM_FEATURE_PATHS.some(route =>
+          currentPath.includes(route) || currentPath === route
+        )
+
+        if (isPAMFeaturePath) {
+          indexLoading.classList.remove('hidden');
+        } else {
+          indexLoading.remove();
+        }
+      })()
+    </script>
+    <!-- built files will be auto injected -->
+  
+
+</body></html>
